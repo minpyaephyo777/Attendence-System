@@ -15,11 +15,14 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'reset_otp',
+        'reset_otp_expires_at',
     ];
 
     protected $hidden = [
         'password',
         'remember_token',
+        'reset_otp',
     ];
 
     protected function casts(): array
@@ -27,6 +30,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'reset_otp_expires_at' => 'datetime',
         ];
     }
 }

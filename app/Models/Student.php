@@ -6,7 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Student extends Model
 {
-    protected $fillable = ['name', 'email', 'class_room_id'];
+    protected $fillable = ['student_code', 'name', 'email', 'class_room_id', 'user_id'];
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function classRoom()
     {

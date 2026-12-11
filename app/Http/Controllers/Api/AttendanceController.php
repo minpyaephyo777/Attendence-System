@@ -10,7 +10,9 @@ class AttendanceController extends Controller
 {
     public function index()
     {
-        $attendances = Attendance::with('student')->get();
+        $attendances = Attendance::with('student')
+            ->where('user_id', auth()->id())
+            ->get();
         return response()->json(['success' => true, 'data' => $attendances], 200);
     }
 
@@ -22,6 +24,8 @@ class AttendanceController extends Controller
             'status' => 'required|in:present,absent,late',
         ]);
 
+        $validated['user_id'] = auth()->id();
+
         $attendance = Attendance::create($validated);
         return response()->json([
             'success' => true,
@@ -32,7 +36,8 @@ class AttendanceController extends Controller
 
     public function report()
     {
-        $report = Attendance::selectRaw('student_id, status, COUNT(*) as total')
+        $report = Attendance::where('user_id', auth()->id())
+            ->selectRaw('student_id, status, COUNT(*) as total')
             ->groupBy('student_id', 'status')
             ->with('student')
             ->get();

@@ -28,9 +28,9 @@
         body {
             margin: 0;
             min-height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #5b2c8f 100%);
+            background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 50%, #40916c 100%);
             background-attachment: fixed;
-            color: #1a1a2e;
+            color: #fff;
         }
 
         /* ---- Sidebar ---- */
@@ -47,6 +47,7 @@
             flex-direction: column;
             z-index: 1000;
             overflow-y: auto;
+            transition: transform 0.3s ease;
         }
 
         .sas-logo-box {
@@ -143,6 +144,19 @@
             margin-left: 260px;
             padding: 30px 35px;
             min-height: 100vh;
+            transition: margin-left 0.3s ease;
+        }
+
+        /* Mobile Topbar */
+        .mobile-topbar {
+            display: none; /* Default ဖျောက် */
+            background: rgba(27, 67, 50, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding: 12px 15px;
+            position: sticky;
+            top: 0;
+            z-index: 999;
         }
 
         /* Glass cards */
@@ -195,37 +209,75 @@
             color: #e8f6ff;
         }
 
-        /* Responsive */
-        @media (max-width: 992px) {
+        /* ===== Responsive Design ===== */
+        @media (max-width: 991px) {
+            /* ဖုန်းနဲ့ Tablet မှာ Sidebar ကို ဘေးကို ဖျောက် */
             .sas-sidebar {
-                width: 220px;
+                transform: translateX(-100%);
             }
-            .sas-main { margin-left: 220px; padding: 20px; }
+            .sas-sidebar.show {
+                transform: translateX(0);
+            }
+            .sas-main {
+                margin-left: 0;
+                padding: 20px 15px;
+            }
+            .mobile-topbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
         }
-        @media (max-width: 768px) {
-            .sas-sidebar {
-                position: relative;
-                width: 100%;
-                height: auto;
-                border-right: none;
-                border-bottom: 1px solid rgba(255,255,255,0.2);
-            }
-            .sas-main { margin-left: 0; }
+
+        /* Offcanvas Customization */
+        .offcanvas-start {
+            width: 280px !important;
+            background: linear-gradient(180deg, #1b4332 0%, #2d6a4f 100%);
+            color: white;
+            border-right: none;
+        }
+        .offcanvas-header {
+            border-bottom: 1px solid rgba(255,255,255,0.2);
         }
     </style>
 </head>
 <body>
-    @include('layouts.sidebar')
+    <!-- Desktop Sidebar -->
+    <aside class="sas-sidebar d-none d-lg-flex" id="desktopSidebar">
+        @include('layouts.sidebar-content')
+    </aside>
 
-    <main class="sas-main">
-        @isset($header)
-            <div class="mb-4">
-                {{ $header }}
-            </div>
-        @endisset
+    <!-- Mobile Offcanvas Sidebar -->
+    <div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="mobileSidebar">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title fw-bold">SAS Menu</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body p-0 d-flex flex-column">
+            @include('layouts.sidebar-content')
+        </div>
+    </div>
 
-        {{ $slot }}
-    </main>
+    <!-- Main Content Area -->
+    <div class="w-100">
+        <!-- Mobile Topbar (Hamburger) -->
+        <div class="mobile-topbar">
+            <div class="fw-bold fs-4" style="letter-spacing: 2px;">SAS</div>
+            <button class="btn text-white fs-3 p-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+                <i class="bi bi-list"></i>
+            </button>
+        </div>
+
+        <main class="sas-main">
+            @isset($header)
+                <div class="mb-4">
+                    {{ $header }}
+                </div>
+            @endisset
+
+            {{ $slot }}
+        </main>
+    </div>
 
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

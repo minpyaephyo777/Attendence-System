@@ -10,13 +10,15 @@ class AttendanceController extends Controller
 {
     public function index()
     {
-        $attendances = Attendance::with('student')->latest()->paginate(10);
+        $attendances = Attendance::with('student')
+            ->where('user_id', auth()->id())
+            ->latest()->paginate(10);
         return view('attendances.index', compact('attendances'));
     }
 
     public function create()
     {
-        $students = Student::all();
+        $students = Student::where('user_id', auth()->id())->get();
         return view('attendances.create', compact('students'));
     }
 
@@ -27,7 +29,12 @@ class AttendanceController extends Controller
             'date' => 'required|date',
             'status' => 'required|in:present,absent,late',
         ]);
-        Attendance::create($request->all());
+        Attendance::create([
+            'student_id' => $request->student_id,
+            'date' => $request->date,
+            'status' => $request->status,
+            'user_id' => auth()->id(),
+        ]);
         return redirect()->route('attendances.index')->with('success', 'Attendance recorded successfully.');
     }
 
@@ -38,7 +45,7 @@ class AttendanceController extends Controller
 
     public function edit(Attendance $attendance)
     {
-        $students = Student::all();
+        $students = Student::where('user_id', auth()->id())->get();
         return view('attendances.edit', compact('attendance', 'students'));
     }
 
@@ -49,7 +56,12 @@ class AttendanceController extends Controller
             'date' => 'required|date',
             'status' => 'required|in:present,absent,late',
         ]);
-        $attendance->update($request->all());
+        $attendance->update([
+            'student_id' => $request->student_id,
+            'date' => $request->date,
+            'status' => $request->status,
+            'user_id' => auth()->id(),
+        ]);
         return redirect()->route('attendances.index')->with('success', 'Attendance updated successfully.');
     }
 
@@ -64,7 +76,7 @@ class AttendanceController extends Controller
     {
         $students = Student::with(['attendances' => function ($q) {
             $q->whereMonth('date', now()->month);
-        }])->get();
+        }])->where('user_id', auth()->id())->get();
 
         $reportData = $students->map(function ($student) {
             $total = $student->attendances->count();

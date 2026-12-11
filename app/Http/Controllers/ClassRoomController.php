@@ -8,10 +8,11 @@ use Illuminate\Http\Request;
 class ClassRoomController extends Controller
 {
     public function index()
-    {
-        $classRooms = ClassRoom::latest()->paginate(10);
-        return view('class-rooms.index', compact('classRooms'));
-    }
+{
+    $classRooms = ClassRoom::where('user_id', auth()->id())->latest()->paginate(10);
+    return view('class-rooms.index', compact('classRooms'));
+}
+
 
     public function create()
     {
@@ -19,11 +20,14 @@ class ClassRoomController extends Controller
     }
 
     public function store(Request $request)
-    {
-        $request->validate(['name' => 'required|string|max:255']);
-        ClassRoom::create($request->all());
-        return redirect()->route('class-rooms.index')->with('success', 'Class created successfully.');
-    }
+{
+    $request->validate(['name' => 'required|string|max:255']);
+    ClassRoom::create([
+        'name' => $request->name,
+        'user_id' => auth()->id(),
+    ]);
+    return redirect()->route('class-rooms.index')->with('success', 'Class created successfully.');
+}
 
     public function show(ClassRoom $classRoom)
     {

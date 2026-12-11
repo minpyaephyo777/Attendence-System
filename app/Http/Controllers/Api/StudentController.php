@@ -10,12 +10,12 @@ class StudentController extends Controller
 {
     public function index()
     {
-        $students = Student::with('classRoom')->get();
-        return response()->json([
-            'success' => true,
-            'data' => $students
-        ], 200);
+    $students = Student::with('classRoom')
+        ->where('user_id', auth()->id())
+        ->get();
+    return response()->json(['success' => true, 'data' => $students], 200);
     }
+
 
     public function show($id)
     {
@@ -28,18 +28,14 @@ class StudentController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:students,email',
-            'class_room_id' => 'required|exists:class_rooms,id',
-        ]);
-
-        $student = Student::create($validated);
-        return response()->json([
-            'success' => true,
-            'message' => 'Student created successfully',
-            'data' => $student
-        ], 201);
+    $validated = $request->validate([
+        'name' => 'required|string|max:255',
+        'email' => 'required|email|unique:students,email',
+        'class_room_id' => 'required|exists:class_rooms,id',
+    ]);
+    $validated['user_id'] = auth()->id();
+    $student = Student::create($validated);
+    return response()->json(['success' => true, 'data' => $student], 201);
     }
 
     public function update(Request $request, $id)
