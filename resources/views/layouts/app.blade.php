@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
@@ -8,267 +9,437 @@
     <title>{{ config('app.name', 'Student Attendance System') }}</title>
 
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Bootstrap 5 CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
         :root {
-            --glass-bg: rgba(255, 255, 255, 0.15);
-            --glass-border: rgba(255, 255, 255, 0.25);
-            --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
-            --accent: #7c5cff;
-            --accent-2: #00d4ff;
+            --bg-950: #0f0b0c;
+            --bg-900: #16100f;
+            --bg-800: #1e1615;
+            --bg-700: #271d1c;
+
+            --rose-300: #f0b3ba;
+            --rose-400: #e58e97;
+            --rose-500: #d4a0a7;
+            --rose-600: #b76e79;
+            --rose-700: #9a5560;
+
+            --text-primary: #f7eef0;
+            --text-secondary: #d4c0c2;
+            --text-muted: #a88f91;
+
+            --sidebar-width: 270px;
+
+            --font-sans: 'Plus Jakarta Sans', sans-serif;
+            --font-serif: 'Fraunces', serif;
         }
 
-        * { font-family: 'Poppins', sans-serif; }
+        * {
+            font-family: var(--font-sans);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
         body {
             margin: 0;
             min-height: 100vh;
-            background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 50%, #40916c 100%);
+            background-color: var(--bg-950);
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(212,160,167,.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(138,165,184,.05), transparent 25%);
             background-attachment: fixed;
-            color: #fff;
+            color: var(--text-primary);
+            overflow-x: hidden;
         }
 
-        /* ---- Sidebar ---- */
+        /* Desktop sidebar */
         .sas-sidebar {
             position: fixed;
-            top: 0; left: 0; bottom: 0;
-            width: 260px;
-            padding: 25px 18px;
-            background: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border-right: 1px solid rgba(255, 255, 255, 0.2);
-            display: flex;
-            flex-direction: column;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
             z-index: 1000;
-            overflow-y: auto;
-            transition: transform 0.3s ease;
         }
 
-        .sas-logo-box {
-            padding-bottom: 20px;
-            border-bottom: 1px solid rgba(255,255,255,0.2);
-            margin-bottom: 20px;
-        }
-        .sas-logo-link { text-decoration: none; display: flex; flex-direction: column; }
-        .sas-logo-big {
-            font-size: 2.2rem;
-            font-weight: 700;
-            letter-spacing: 3px;
-            background: linear-gradient(135deg, #fff, #a5d8ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            line-height: 1;
-        }
-        .sas-logo-text {
-            font-size: 0.72rem;
-            color: rgba(255,255,255,0.75);
-            letter-spacing: 1px;
-            margin-top: 5px;
-            text-transform: uppercase;
-        }
-
-        .sas-nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
-        .sas-nav-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            border-radius: 12px;
-            color: rgba(255,255,255,0.85);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 400;
-            transition: all 0.25s ease;
-            border: 1px solid transparent;
-        }
-        .sas-nav-link:hover {
-            background: rgba(255,255,255,0.15);
-            color: #fff;
-            transform: translateX(4px);
-        }
-        .sas-nav-link.active {
-            background: rgba(255,255,255,0.22);
-            border-color: rgba(255,255,255,0.35);
-            color: #fff;
-            font-weight: 500;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        .sas-nav-link i { font-size: 1.1rem; }
-
-        .sas-user-box {
-            border-top: 1px solid rgba(255,255,255,0.2);
-            padding-top: 18px;
-            margin-top: 15px;
-        }
-        .sas-user-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-        .sas-avatar {
-            width: 42px; height: 42px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.25);
-            border: 1px solid rgba(255,255,255,0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 600;
-            color: #fff;
-            font-size: 1.1rem;
-        }
-        .sas-user-name { color: #fff; font-size: 0.9rem; font-weight: 500; }
-        .sas-user-email { color: rgba(255,255,255,0.65); font-size: 0.72rem; }
-        .sas-logout-btn {
-            width: 100%;
-            padding: 10px;
-            border-radius: 10px;
-            background: rgba(255,80,80,0.25);
-            border: 1px solid rgba(255,120,120,0.4);
-            color: #ffd9d9;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: all 0.25s;
-        }
-        .sas-logout-btn:hover { background: rgba(255,80,80,0.4); }
-
-        /* ---- Main Content ---- */
+        /* Main content */
         .sas-main {
-            margin-left: 260px;
-            padding: 30px 35px;
+            margin-left: var(--sidebar-width);
+            padding: 40px;
             min-height: 100vh;
-            transition: margin-left 0.3s ease;
+            animation: fadeUp .8s cubic-bezier(.16,1,.3,1) .2s both;
         }
 
-        /* Mobile Topbar */
-        .mobile-topbar {
-            display: none; /* Default ဖျောက် */
-            background: rgba(27, 67, 50, 0.95);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255,255,255,0.2);
+        /* Cards */
+        .card,
+        .glass-card {
+            background: rgba(30,22,21,.65) !important;
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            border: 1px solid rgba(212,160,167,.15) !important;
+            border-radius: 20px !important;
+            box-shadow: 0 8px 32px rgba(0,0,0,.4) !important;
+            color: var(--text-primary) !important;
+            transition: box-shadow .3s ease;
+        }
+
+        .card:hover,
+        .glass-card:hover {
+            box-shadow: 0 12px 40px rgba(0,0,0,.5),
+                        0 0 20px rgba(212,160,167,.1) !important;
+        }
+
+        .card-header {
+            background: rgba(255,255,255,.02) !important;
+            border-bottom: 1px solid rgba(212,160,167,.15) !important;
+            color: var(--rose-400) !important;
+            font-family: var(--font-serif);
+        }
+
+        /* Tables */
+        .table {
+            color: var(--text-primary) !important;
+            --bs-table-bg: transparent;
+            --bs-table-color: var(--text-primary);
+            --bs-table-hover-bg: rgba(212,160,167,.05);
+            --bs-table-hover-color: var(--text-primary);
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            color: var(--rose-400) !important;
+            border-bottom: 1px solid rgba(212,160,167,.15) !important;
+            background: rgba(212,160,167,.05);
+            font-size: .75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 15px;
+        }
+
+        .table tbody td {
+            color: var(--text-secondary) !important;
+            border-bottom: 1px solid rgba(255,255,255,.05) !important;
+            padding: 15px;
+            vertical-align: middle;
+        }
+
+        /* Forms */
+        .form-control,
+        .form-select,
+        select {
+            background-color: var(--bg-800) !important;
+            border: 1px solid rgba(212,160,167,.2) !important;
+            color: var(--text-primary) !important;
+            border-radius: 10px;
             padding: 12px 15px;
+        }
+
+        .form-control::placeholder {
+            color: #a88f91 !important;
+            opacity: .7;
+        }
+
+        .form-control:focus,
+        .form-select:focus,
+        select:focus {
+            background-color: var(--bg-800) !important;
+            color: var(--text-primary) !important;
+            border-color: var(--rose-500) !important;
+            box-shadow: 0 0 0 3px rgba(212,160,167,.2) !important;
+        }
+
+        /* Dropdown options */
+        select option {
+            background-color: var(--bg-700);
+            color: var(--text-primary);
+        }
+
+        select option:checked {
+            background-color: var(--rose-700);
+            color: white;
+        }
+
+        /* Labels */
+        .form-label,
+        label {
+            color: var(--text-muted);
+        }
+
+        /* Buttons */
+        .btn {
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 10px 20px;
+            transition: all .3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--rose-500), var(--rose-700)) !important;
+            border: none !important;
+            color: var(--bg-950) !important;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212,160,167,.3);
+            filter: brightness(1.1);
+        }
+
+        .btn-warning {
+            background: rgba(212,165,116,.2) !important;
+            color: #d4a574 !important;
+            border: 1px solid rgba(212,165,116,.4) !important;
+        }
+
+        .btn-danger {
+            background: rgba(196,122,130,.2) !important;
+            color: #c47a82 !important;
+            border: 1px solid rgba(196,122,130,.4) !important;
+        }
+
+        .btn-secondary {
+            background: var(--bg-800) !important;
+            border: 1px solid rgba(212,160,167,.2) !important;
+            color: var(--text-primary) !important;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-serif);
+            color: var(--text-primary) !important;
+        }
+
+        .text-white {
+            color: var(--text-primary) !important;
+        }
+
+        .text-muted {
+            color: var(--text-muted) !important;
+        }
+
+        /* Badges */
+        .badge {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .bg-success {
+            background: rgba(125,168,125,.2) !important;
+            color: #a3d9a3 !important;
+            border: 1px solid rgba(125,168,125,.3);
+        }
+
+        .bg-danger {
+            background: rgba(196,122,130,.2) !important;
+            color: #ffb3b3 !important;
+            border: 1px solid rgba(196,122,130,.3);
+        }
+
+        .bg-warning {
+            background: rgba(212,165,116,.2) !important;
+            color: #ffd58e !important;
+            border: 1px solid rgba(212,165,116,.3);
+        }
+
+        .bg-info {
+            background: rgba(138,165,184,.2) !important;
+            color: #b3d4ff !important;
+            border: 1px solid rgba(138,165,184,.3);
+        }
+
+        /* Alerts */
+        .alert-success {
+            background: rgba(125,168,125,.1) !important;
+            border: 1px solid #7da87d !important;
+            color: #a3d9a3 !important;
+        }
+
+        .alert-info {
+            background: rgba(138,165,184,.1) !important;
+            border: 1px solid #8aa5b8 !important;
+            color: #b3d4ff !important;
+        }
+
+        /* Mobile topbar */
+        .mobile-topbar {
+            display: none;
+            background: var(--bg-900);
+            border-bottom: 1px solid rgba(212,160,167,.15);
+            padding: 15px 20px;
             position: sticky;
             top: 0;
             z-index: 999;
         }
 
-        /* Glass cards */
-        .card {
-            background: rgba(255,255,255,0.14) !important;
-            backdrop-filter: blur(18px) saturate(160%);
-            -webkit-backdrop-filter: blur(18px) saturate(160%);
-            border: 1px solid rgba(255,255,255,0.25) !important;
-            border-radius: 18px !important;
-            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
-            color: #fff;
-        }
-        .card-body { color: #fff; }
-        .card-header {
-            background: rgba(255,255,255,0.1) !important;
-            border-bottom: 1px solid rgba(255,255,255,0.2) !important;
-            color: #fff !important;
+        /* Mobile offcanvas */
+        #mobileSidebar {
+            width: 300px;
+            max-width: 85vw;
+            background: var(--bg-900) !important;
+            color: var(--text-primary);
+            border-right: 1px solid rgba(212,160,167,.15);
         }
 
-        /* Tables */
-        .table { color: #fff; --bs-table-bg: transparent; }
-        .table thead th {
-            color: #fff;
-            border-color: rgba(255,255,255,0.25);
-            background: rgba(255,255,255,0.08);
-        }
-        .table tbody td { color: #fff; border-color: rgba(255,255,255,0.15); }
-        .table-light { background: transparent !important; }
-
-        /* Buttons */
-        .btn { border-radius: 10px; font-weight: 500; }
-        .btn-primary {
-            background: linear-gradient(135deg, #7c5cff, #5b2c8f);
-            border: none;
-        }
-        .btn-primary:hover { filter: brightness(1.1); }
-        .btn-warning { background: #f5b041; border: none; }
-        .btn-danger { background: #e74c3c; border: none; }
-        .btn-secondary { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); }
-
-        h2, h1, h5 { color: #fff !important; }
-        .alert-success {
-            background: rgba(46, 204, 113, 0.25);
-            border: 1px solid rgba(46, 204, 113, 0.4);
-            color: #eaffea;
-        }
-        .alert-info {
-            background: rgba(52, 152, 219, 0.25);
-            border: 1px solid rgba(52, 152, 219, 0.4);
-            color: #e8f6ff;
+        #mobileSidebar .offcanvas-header {
+            border-bottom: 1px solid rgba(212,160,167,.15);
         }
 
-        /* ===== Responsive Design ===== */
-        @media (max-width: 991px) {
-            /* ဖုန်းနဲ့ Tablet မှာ Sidebar ကို ဘေးကို ဖျောက် */
-            .sas-sidebar {
-                transform: translateX(-100%);
+        #mobileSidebar .offcanvas-body {
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        /*
+         * IMPORTANT:
+         * The included sidebar is normally fixed on desktop.
+         * Reset those properties inside the mobile offcanvas.
+         */
+        #mobileSidebar .sas-sidebar {
+            display: flex !important;
+            position: relative !important;
+            inset: auto !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 100%;
+            padding: 15px !important;
+            border: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            transform: none !important;
+            overflow: visible !important;
+        }
+
+        #mobileSidebar .sas-logo-box {
+            margin-bottom: 15px;
+        }
+
+        #mobileSidebar .sas-nav {
+            flex: 1;
+        }
+
+        #mobileSidebar .sas-user-box {
+            margin-top: 25px;
+        }
+
+        /* Responsive */
+        @media (max-width: 991.98px) {
+
+            /* Hide only desktop sidebar */
+            #desktopSidebar {
+                display: none !important;
             }
-            .sas-sidebar.show {
-                transform: translateX(0);
-            }
+
             .sas-main {
-                margin-left: 0;
-                padding: 20px 15px;
+                margin-left: 0 !important;
+                padding: 20px !important;
+                animation: fadeUp .5s ease both;
             }
+
             .mobile-topbar {
-                display: flex;
+                display: flex !important;
                 justify-content: space-between;
                 align-items: center;
             }
         }
 
-        /* Offcanvas Customization */
-        .offcanvas-start {
-            width: 280px !important;
-            background: linear-gradient(180deg, #1b4332 0%, #2d6a4f 100%);
-            color: white;
-            border-right: none;
-        }
-        .offcanvas-header {
-            border-bottom: 1px solid rgba(255,255,255,0.2);
+        @media (max-width: 575px) {
+            .sas-main {
+                padding: 15px !important;
+            }
+
+            .card,
+            .glass-card {
+                border-radius: 14px !important;
+            }
+
+            .table-responsive {
+                overflow-x: auto;
+            }
         }
     </style>
 </head>
+
 <body>
-    <!-- Desktop Sidebar -->
+
+    <!-- DESKTOP SIDEBAR -->
     <aside class="sas-sidebar d-none d-lg-flex" id="desktopSidebar">
         @include('layouts.sidebar-content')
     </aside>
 
-    <!-- Mobile Offcanvas Sidebar -->
-    <div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="mobileSidebar">
+    <!-- MOBILE SIDEBAR -->
+    <div
+        class="offcanvas offcanvas-start d-lg-none"
+        tabindex="-1"
+        id="mobileSidebar"
+        aria-labelledby="mobileSidebarLabel"
+    >
         <div class="offcanvas-header">
-            <h5 class="offcanvas-title fw-bold">SAS Menu</h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+            <h5
+                class="offcanvas-title fw-bold"
+                id="mobileSidebarLabel"
+                style="font-family: var(--font-serif); color: var(--rose-500);"
+            >
+                SAS Menu
+            </h5>
+
+            <button
+                type="button"
+                class="btn-close btn-close-white"
+                data-bs-dismiss="offcanvas"
+                aria-label="Close"
+            ></button>
         </div>
-        <div class="offcanvas-body p-0 d-flex flex-column">
+
+        <div class="offcanvas-body p-0">
             @include('layouts.sidebar-content')
         </div>
     </div>
 
-    <!-- Main Content Area -->
+    <!-- MAIN CONTENT -->
     <div class="w-100">
-        <!-- Mobile Topbar (Hamburger) -->
+
+        <!-- MOBILE TOPBAR -->
         <div class="mobile-topbar">
-            <div class="fw-bold fs-4" style="letter-spacing: 2px;">SAS</div>
-            <button class="btn text-white fs-3 p-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
-                <i class="bi bi-list"></i>
+
+            <div
+                class="fw-bold fs-4"
+                style="letter-spacing: 2px; font-family: var(--font-serif); color: var(--rose-500);"
+            >
+                SAS<span style="color: var(--rose-400);">.</span>
+            </div>
+
+            <button
+                class="btn text-white fs-3 p-0"
+                type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#mobileSidebar"
+                aria-controls="mobileSidebar"
+                aria-label="Open navigation menu"
+            >
+                <i class="bi bi-list" style="color: var(--rose-500);"></i>
             </button>
+
         </div>
 
+        <!-- PAGE CONTENT -->
         <main class="sas-main">
+
             @isset($header)
                 <div class="mb-4">
                     {{ $header }}
@@ -276,10 +447,12 @@
             @endisset
 
             {{ $slot }}
+
         </main>
     </div>
 
-    <!-- Bootstrap 5 JS -->
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

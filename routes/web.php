@@ -9,6 +9,7 @@ use App\Http\Controllers\ClassRoomController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\ContactController;
 
+
 // ===== Welcome Page =====
 Route::get('/', function () {
     return view('welcome');
@@ -71,3 +72,7 @@ Route::get('/api/weather', function (\Illuminate\Http\Request $request) {
 })->name('api.weather');
 
 require __DIR__.'/auth.php';
+
+Route::get('/contact', function () {
+    return view('contact'); // Assuming the file is resources/views/contact.blade.php
+})->name('contact');

@@ -1,27 +1,238 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
+    <style>
+        /* ===== PROFESSIONAL AUTH LAYOUT — ROSE GOLD + COOL ===== */
+        :root {
+            --bg-950: #0f0b0c;
+            --bg-900: #16100f;
+            --bg-800: #1e1615;
+            --bg-700: #271d1c;
+
+            --rose-300: #f0b3ba;
+            --rose-400: #e58e97;
+            --rose-500: #d4a0a7;
+            --rose-600: #b76e79;
+            --rose-700: #9a5560;
+
+            --text-primary:   #f7eef0;
+            --text-secondary: #d4c0c2;
+            --text-muted:     #a88f91;
+            --text-dim:       #7a6062;
+
+            --success: #7da87d;
+            --success-bg: rgba(125,168,125,0.15);
+            --danger: #c47a82;
+            --danger-bg: rgba(196,122,130,0.15);
+
+            --space-1: 0.25rem;
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-5: 1.5rem;
+            --space-6: 2rem;
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-pill: 9999px;
+
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.35);
+            --shadow-lg: 0 16px 48px rgba(0,0,0,0.45);
+            --shadow-glow: 0 0 32px rgba(212,160,167,0.2);
+
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --duration-base: 300ms;
+            --duration-slow: 500ms;
+
+            --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            --font-serif: 'Fraunces', Georgia, serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap');
+
+        /* ===== BODY OVERRIDE ===== */
+        body {
+            background: var(--bg-950) !important;
+            min-height: 100vh;
+            font-family: var(--font-sans);
+            color: var(--text-primary);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Ambient glow */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 20% 0%, rgba(212,160,167,0.12), transparent 60%),
+                radial-gradient(ellipse 50% 40% at 80% 100%, rgba(138,165,184,0.08), transparent 60%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ===== AUTH CARD ===== */
+        .auth-card {
+            background: rgba(30,22,21,0.7);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(212,160,167,0.15);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            color: var(--text-primary);
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp var(--duration-slow) var(--ease-out) both;
+        }
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212,160,167,0.5), transparent);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== HEADING ===== */
+        .auth-card h2 {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-1);
+        }
+        .auth-card h2 .accent { color: var(--rose-500); }
+        .auth-card .subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        /* ===== FORM ELEMENTS ===== */
+        .auth-card label {
+            display: block;
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: var(--space-2);
+        }
+        .auth-card input[type="password"] {
+            width: 100%;
+            background: rgba(212,160,167,0.05) !important;
+            border: 1px solid rgba(212,160,167,0.18) !important;
+            color: var(--text-primary) !important;
+            border-radius: var(--radius-md) !important;
+            padding: var(--space-3) var(--space-4) !important;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            transition: all var(--duration-base) var(--ease-out);
+        }
+        .auth-card input::placeholder { color: var(--text-dim) !important; }
+        .auth-card input:hover:not(:focus) { border-color: rgba(212,160,167,0.3) !important; }
+        .auth-card input:focus {
+            background: rgba(212,160,167,0.08) !important;
+            border-color: var(--rose-500) !important;
+            box-shadow: 0 0 0 3px rgba(212,160,167,0.15) !important;
+            outline: none;
+        }
+
+        /* ===== BUTTON ===== */
+        .auth-btn {
+            background: linear-gradient(135deg, var(--rose-600), var(--rose-700));
+            border: 1px solid var(--rose-600);
+            color: var(--bg-950);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: var(--space-3) var(--space-5);
+            border-radius: var(--radius-md);
+            transition: all var(--duration-base) var(--ease-out);
+            box-shadow: 0 4px 16px rgba(183,110,121,0.35);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        .auth-btn:hover {
+            background: linear-gradient(135deg, var(--rose-500), var(--rose-600));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(183,110,121,0.5), var(--shadow-glow);
+            color: var(--bg-950);
+        }
+        .auth-btn:active { transform: translateY(0); }
+
+        /* ===== HINTS ===== */
+        .error-text {
+            display: block;
+            margin-top: var(--space-1);
+            font-size: 0.8rem;
+            color: var(--danger);
+            font-weight: 500;
+        }
+
+        /* ===== DESCRIPTION TEXT ===== */
+        .auth-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.65;
+            margin-bottom: var(--space-5);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 576px) {
+            .auth-card { padding: var(--space-5) !important; }
+            .auth-card h2 { font-size: 1.5rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+
+    <div class="auth-card p-5" style="max-width: 520px; margin: 0 auto;">
+        <div class="text-center mb-4">
+            <h2 class="mb-1">Confirm <span class="accent">Password</span></h2>
+            <p class="subtitle">This is a secure area of the application.</p>
+        </div>
+
+        <p class="auth-desc text-center">
+            Please confirm your password before continuing.
+        </p>
+
+        <form method="POST" action="{{ route('password.confirm') }}">
+            @csrf
+
+            <!-- Password -->
+            <div class="mb-3">
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password"
+                       placeholder="Enter your password" required autocomplete="current-password">
+                @error('password')
+                    <span class="error-text">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <!-- Submit -->
+            <div class="d-flex justify-content-end mt-4">
+                <button type="submit" class="auth-btn">
+                    <i class="bi bi-shield-lock"></i> Confirm
+                </button>
+            </div>
+        </form>
     </div>
 
-    <form method="POST" action="{{ route('password.confirm') }}">
-        @csrf
-
-        <!-- Password -->
-        <div>
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <div class="flex justify-end mt-4">
-            <x-primary-button>
-                {{ __('Confirm') }}
-            </x-primary-button>
-        </div>
-    </form>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </x-guest-layout>
